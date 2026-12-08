@@ -276,6 +276,7 @@ float kernelSlopeRaw = (
      yhat1 -
      yhat1[slopeLookbackBars]
 )
+// Normalize by ATR to express displacement in volatility units; guard zero ATR.
 float kernelSlopeAtr = (
      slopeAtr > 0
      ? kernelSlopeRaw / slopeAtr
