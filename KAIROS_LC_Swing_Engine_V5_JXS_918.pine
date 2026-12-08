@@ -495,6 +495,7 @@ int bearPushAge = nz(
      ta.barssince(bearVolatilityPush),
      100000
 )
+// The recent push must also be newer than the opposite-direction push.
 bool bullPushConfirmed = (
      not useVolatilityPushFilter or
      (
