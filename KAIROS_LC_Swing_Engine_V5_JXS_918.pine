@@ -408,6 +408,7 @@ float vpFastAtr = ta.atr(
 float vpSlowAtr = ta.atr(
      vpSlowAtrLength
 )
+// Floor candle range at one tick to avoid division by zero in range ratios.
 float vpRange = math.max(
      high - low,
      syminfo.mintick
