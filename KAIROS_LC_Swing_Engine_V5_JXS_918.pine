@@ -698,6 +698,7 @@ varip int lcLastObservedClosedTrades = 0
 bool lcFillRecalculation = strategy.position_size != lcLastObservedPosition or strategy.closedtrades != lcLastObservedClosedTrades
 lcLastObservedPosition := strategy.position_size
 lcLastObservedClosedTrades := strategy.closedtrades
+// Sum log-scaled absolute differences only across enabled feature slots.
 f_lcDistance(int index) =>
     float distance = 0.0
     if lcUse1
