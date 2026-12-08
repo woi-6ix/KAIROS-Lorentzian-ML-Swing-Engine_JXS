@@ -191,6 +191,7 @@ float yhat2 = kernels.gaussian(
      gaussianLookback,
      kernelRegressionLevel
 )
+// Rate mode compares consecutive estimates; smoothing mode compares the two kernels.
 bool kernelBullishRate = (
      yhat1 > yhat1[1]
 )
