@@ -181,6 +181,7 @@ float yhat1 = kernels.rationalQuadratic(
      kernelRelativeWeight,
      kernelRegressionLevel
 )
+// Keep the comparison kernel window positive even when lag exceeds lookback.
 int gaussianLookback = math.max(
      1,
      kernelLookback - kernelLag
