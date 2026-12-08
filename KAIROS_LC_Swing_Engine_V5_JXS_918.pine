@@ -214,6 +214,7 @@ bool kernelBearish = (
      ? kernelBearishSmooth
      : kernelBearishRate
 )
+// A flip requires a transition from a previously false directional state.
 bool kernelBullishFlip = (
      bar_index > 2 and
      kernelBullish and
