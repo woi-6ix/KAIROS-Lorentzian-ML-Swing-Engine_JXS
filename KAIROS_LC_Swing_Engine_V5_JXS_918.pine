@@ -113,6 +113,7 @@ int cutoffTimestamp = timestamp(
      effectiveEndHour,
      effectiveEndMinute
 )
+// Detect the first bar closing at or beyond the cutoff, not every later bar.
 bool sessionCutoffBar = (
      timeframe.isintraday and
      sessionValid and
