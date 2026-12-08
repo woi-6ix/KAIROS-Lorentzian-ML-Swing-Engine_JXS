@@ -91,6 +91,7 @@ bool nov10Override = (
 )
 int effectiveEndHour = nov10Override ? 15 : endHour
 int effectiveEndMinute = nov10Override ? 30 : endMinute
+// Compare session bounds as minutes since local midnight.
 int startOfDay = startHour * 60 + startMinute
 int endOfDay = effectiveEndHour * 60 + effectiveEndMinute
 bool sessionValid = startOfDay < endOfDay
