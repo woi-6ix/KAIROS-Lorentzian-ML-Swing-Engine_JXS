@@ -486,6 +486,7 @@ bool bearVolatilityPush = (
      vpQualified and
      bearDirectionalCandle
 )
+// Before the first push, use a large age so it cannot qualify as recent.
 int bullPushAge = nz(
      ta.barssince(bullVolatilityPush),
      100000
