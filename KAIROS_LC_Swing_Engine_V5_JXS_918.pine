@@ -746,6 +746,7 @@ if useLCFilter and barstate.isconfirmed and not lcFillRecalculation and (na(lcLa
                             array.shift(lcVotes)
                             array.shift(lcVoteBarIds)
         lcPrediction := array.size(lcVotes) > 0 ? int(array.sum(lcVotes)) : 0
+        // A tied vote retains the previous direction rather than resetting it.
         lcDirection := lcPrediction > 0 ? 1 : lcPrediction < 0 ? -1 : lcDirection
         if candidateCount >= lcNeighborsCount and array.size(lcVotes) == lcNeighborsCount
             lcPredictionBar := bar_index
