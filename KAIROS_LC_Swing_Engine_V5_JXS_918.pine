@@ -876,6 +876,7 @@ f_hmmFit(array<float> observations, array<float> means, array<float> variances, 
             array.set(scales, sample, total)
             for state = 0 to 2
                 array.set(alpha, sample * 3 + state, array.get(alpha, sample * 3 + state) / total)
+        // Accumulate expected state occupancy and emission moments for the parameter update.
         array<float> occupancy = array.new<float>(3, 0.0)
         array<float> firstMoment = array.new<float>(3, 0.0)
         array<float> secondMoment = array.new<float>(3, 0.0)
