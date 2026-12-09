@@ -794,6 +794,7 @@ int lcADXThreshold = input.int(20, "LC ADX Threshold", minval=0, maxval=100, gro
 bool lcRegimePass = ml.regime_filter(ohlc4, lcRegimeThreshold, useLCRegimeFilter)
 bool lcVolatilityPass = ml.filter_volatility(1, 10, useLCVolatilityFilter)
 bool lcADXPass = ml.filter_adx(close, 14, lcADXThreshold, useLCADXFilter)
+// All three environment gates must pass independently of directional votes.
 bool lcEnvironmentPass = lcRegimePass and lcVolatilityPass and lcADXPass
 
 string GROUP_HMM = "V5 Hidden Markov Regimes"
