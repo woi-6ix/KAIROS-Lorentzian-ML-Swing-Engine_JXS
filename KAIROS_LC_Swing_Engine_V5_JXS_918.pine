@@ -835,6 +835,7 @@ f_hmmForward(float observation, array<float> previous, array<float> means, array
         float prior = 0.0
         for previousState = 0 to 2
             prior += array.get(previous, previousState) * array.get(transitions, previousState * 3 + nextState)
+        // Combine the transition-weighted prior with the current observation likelihood.
         float weight = prior * array.get(emissions, nextState)
         array.set(posterior, nextState, weight)
         total += weight
