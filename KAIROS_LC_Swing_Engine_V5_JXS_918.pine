@@ -772,6 +772,7 @@ if useLCFilter and barstate.isconfirmed and not lcFillRecalculation and (na(lcLa
 int lcNeighborsUsed = array.size(lcVotes)
 bool lcModelReady = useLCFilter and not na(lcPredictionBar) and lcPredictionBar == bar_index and lcNeighborsUsed == lcNeighborsCount
 bool lcEntryReady = lcModelReady and not lcFillRecalculation
+// Strength measures absolute vote imbalance, not a calibrated probability.
 float lcVoteStrength = lcNeighborsUsed > 0 ? math.abs(lcPrediction) * 100.0 / lcNeighborsUsed : na
 bool longLCFilterPass = not useLCFilter or (lcEntryReady and lcDirection == 1)
 bool shortLCFilterPass = not useLCFilter or (lcEntryReady and lcDirection == -1)
