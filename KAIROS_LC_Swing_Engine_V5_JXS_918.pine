@@ -770,6 +770,7 @@ if useLCFilter and barstate.isconfirmed and not lcFillRecalculation and (na(lcLa
             array.shift(lcHistoryLabels)
             array.shift(lcHistoryBarIds)
 int lcNeighborsUsed = array.size(lcVotes)
+// Readiness requires a full vote queue and a prediction produced on this bar.
 bool lcModelReady = useLCFilter and not na(lcPredictionBar) and lcPredictionBar == bar_index and lcNeighborsUsed == lcNeighborsCount
 bool lcEntryReady = lcModelReady and not lcFillRecalculation
 // Strength measures absolute vote imbalance, not a calibrated probability.
