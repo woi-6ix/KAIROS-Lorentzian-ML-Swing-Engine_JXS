@@ -855,6 +855,7 @@ f_hmmFit(array<float> observations, array<float> means, array<float> variances, 
         array.set(variances, state, sampleVariance)
         for nextState = 0 to 2
             array.set(transitions, state * 3 + nextState, state == nextState ? 0.95 : 0.025)
+    // Begin each fit with equal initial state probabilities before EM updates them.
     array<float> startProbability = array.new<float>(3, 1.0 / 3.0)
     array<float> alpha = array.new<float>(sampleCount * 3, 0.0)
     array<float> emissions = array.new<float>(sampleCount * 3, 0.0)
