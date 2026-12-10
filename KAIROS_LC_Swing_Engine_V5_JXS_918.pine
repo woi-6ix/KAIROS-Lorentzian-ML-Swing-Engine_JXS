@@ -718,6 +718,7 @@ if useLCFilter and barstate.isconfirmed and not lcFillRecalculation and (na(lcLa
     if lcFeaturesReady and not na(lcTrainingSource[4]) and not na(lcTrainingSource)
         int oldestAllowedBar = math.max(0, bar_index - lcHistoryBars)
         // Expire votes whose source has fallen outside the rolling bar window.
+        // Traverse backward so removing an entry cannot shift an unvisited index.
         int expiredVoteIndex = array.size(lcVotes) - 1
         while expiredVoteIndex >= 0
             if array.get(lcVoteBarIds, expiredVoteIndex) < oldestAllowedBar
