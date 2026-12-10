@@ -919,6 +919,7 @@ f_hmmFit(array<float> observations, array<float> means, array<float> variances, 
         // Gaussian M-step and lightly regularized transition M-step.
         for state = 0 to 2
             float weight = array.get(occupancy, state)
+            // Keep existing emission parameters when expected state occupancy is negligible.
             if weight > 1e-6
                 float mean = array.get(firstMoment, state) / weight
                 float variance = array.get(secondMoment, state) / weight - mean * mean
