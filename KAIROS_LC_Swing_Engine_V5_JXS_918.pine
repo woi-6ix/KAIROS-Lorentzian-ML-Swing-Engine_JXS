@@ -938,6 +938,7 @@ f_hmmFit(array<float> observations, array<float> means, array<float> variances, 
     // Sort latent states by learned mean, permuting BOTH transition dimensions.
     // State 0 = lowest mean; state 1 = middle mean; state 2 = highest mean.
     array<int> stateOrder = array.sort_indices(means, order.ascending)
+    // Snapshot the fitted arrays so reordering cannot overwrite values still needed.
     array<float> oldMeans = array.copy(means)
     array<float> oldVariances = array.copy(variances)
     array<float> oldTransitions = array.copy(transitions)
