@@ -1005,6 +1005,7 @@ if useHMMFilter and barstate.isconfirmed and not lcFillRecalculation and (na(hmm
             for state = 1 to 2
                 if array.get(hmmPosterior, state) > array.get(hmmPosterior, nextState)
                     nextState := state
+            // Persistence counts successive winning states, restarting at one on a change.
             hmmStateRun := nextState == hmmState ? hmmStateRun + 1 : 1
             hmmState := nextState
             hmmConfidence := array.get(hmmPosterior, nextState)
