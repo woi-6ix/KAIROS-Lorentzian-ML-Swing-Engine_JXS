@@ -1000,6 +1000,7 @@ if useHMMFilter and barstate.isconfirmed and not lcFillRecalculation and (na(hmm
             hmmStateRun := 0
         if hmmFitted
             hmmPosterior := f_hmmForward(hmmObservation, hmmPosterior, hmmMeans, hmmVariances, hmmTransitions)
+            // Strict comparisons retain the lower state index when posterior probabilities tie.
             int nextState = 0
             for state = 1 to 2
                 if array.get(hmmPosterior, state) > array.get(hmmPosterior, nextState)
