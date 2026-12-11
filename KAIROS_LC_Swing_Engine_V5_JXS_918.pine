@@ -1119,6 +1119,7 @@ bool shortEntrySignal = (
      bearPushConfirmed and
      shortV4FiltersPass
 )
+// Position eligibility permits reversal or a flat entry, but excludes same-direction additions.
 bool canEnterLong = (
      longEntrySignal and
      strategy.position_size <= 0 and
