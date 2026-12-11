@@ -1020,6 +1020,7 @@ if useHMMFilter and barstate.isconfirmed and not lcFillRecalculation and (na(hmm
 bool hmmModelReady = useHMMFilter and hmmFitted and not na(hmmPredictionBar) and hmmPredictionBar == bar_index
 // An entry needs a fresh posterior, sufficient persistence and confidence, outside fill recalculations.
 bool hmmEntryReady = hmmModelReady and not lcFillRecalculation and hmmStateRun >= hmmConfirmationBars and hmmConfidence >= hmmMinimumConfidence
+// The extreme state must also have a signed mean consistent with the trade direction.
 bool longHMMFilterPass = not useHMMFilter or (hmmEntryReady and hmmState == 2 and array.get(hmmMeans, 2) > hmmMinimumDrift)
 bool shortHMMFilterPass = not useHMMFilter or (hmmEntryReady and hmmState == 0 and array.get(hmmMeans, 0) < -hmmMinimumDrift)
 // Middle-mean state is a neutral/range proxy, not a proven economic regime.
