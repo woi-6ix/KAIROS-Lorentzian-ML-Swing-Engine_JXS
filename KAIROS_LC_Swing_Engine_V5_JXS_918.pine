@@ -988,6 +988,7 @@ if useHMMFilter and barstate.isconfirmed and not lcFillRecalculation and (na(hmm
     hmmLastProcessedBar := bar_index
     hmmPredictionBar := na
     if not na(hmmObservation)
+        // Count valid observations rather than elapsed chart bars between model refits.
         bool refitDue = not hmmFitted or hmmObservationsSeen - nz(hmmLastFitObservation, 0) >= hmmRefitEvery
         if array.size(hmmHistory) == hmmTrainingBars and refitDue
             // Current observation is not yet in the training window.
