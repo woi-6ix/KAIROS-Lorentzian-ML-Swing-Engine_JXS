@@ -1036,6 +1036,7 @@ plot(useHMMFilter and showHMMDataWindow and hmmModelReady ? array.get(hmmPosteri
 
 float emaEntryValue = ta.ema(close, emaEntryLength)
 float smaEntryValue = ta.sma(close, smaEntryLength)
+// Enabled moving-average gates require a populated average and a strict price comparison.
 bool longEMAEntryPass = not useEMAEntryFilter or (not na(emaEntryValue) and close > emaEntryValue)
 bool shortEMAEntryPass = not useEMAEntryFilter or (not na(emaEntryValue) and close < emaEntryValue)
 bool longSMAEntryPass = not useSMAEntryFilter or (not na(smaEntryValue) and close > smaEntryValue)
