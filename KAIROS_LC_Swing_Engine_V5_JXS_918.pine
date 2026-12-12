@@ -1217,6 +1217,7 @@ if v5PendingDirection != 0 and strategy.position_size != 0 and strategy.opentrad
     int v5FilledDirection = strategy.position_size > 0 ? 1 : -1
     string v5ExpectedEntry = v5PendingDirection == 1 ? "KAIROS V5 Long" : "KAIROS V5 Short"
     if v5FilledDirection == v5PendingDirection and strategy.opentrades.entry_id(v5OpenIndex) == v5ExpectedEntry and strategy.opentrades.entry_bar_index(v5OpenIndex) >= v5PendingBar
+        // Copy the submitted checks so later pending snapshots cannot replace the recorded fill.
         v5LastFillChecks := array.copy(v5PendingChecks)
         v5LastFillDirection := v5PendingDirection
         v5LastFillSignalTime := v5PendingTime
