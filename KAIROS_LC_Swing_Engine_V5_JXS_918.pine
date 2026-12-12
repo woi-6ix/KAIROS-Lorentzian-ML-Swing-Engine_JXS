@@ -1310,6 +1310,7 @@ if newShortPosition
         shortTarget := na
     if enableCashLossCap
         float cashStop = strategy.position_avg_price + f_cashStopDistance(math.abs(strategy.position_size))
+        // For shorts, the lower stop price is the tighter loss limit.
         shortStop := na(shortStop) ? cashStop : math.min(shortStop, cashStop)
     longStop := na
     longTarget := na
