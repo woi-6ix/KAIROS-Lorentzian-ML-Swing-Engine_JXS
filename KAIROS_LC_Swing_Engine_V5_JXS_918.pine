@@ -1287,6 +1287,7 @@ if newLongPosition
         longTarget := na
     if enableCashLossCap
         float cashStop = strategy.position_avg_price - f_cashStopDistance(math.abs(strategy.position_size))
+        // For longs, the higher stop price is the tighter loss limit.
         longStop := na(longStop) ? cashStop : math.max(longStop, cashStop)
     shortStop := na
     shortTarget := na
