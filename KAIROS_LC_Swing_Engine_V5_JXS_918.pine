@@ -198,6 +198,7 @@ bool kernelBullishRate = (
 bool kernelBearishRate = (
      yhat1 < yhat1[1]
 )
+// Equal estimates satisfy both smoothed directions; the chart color gives bullish precedence.
 bool kernelBullishSmooth = (
      yhat2 >= yhat1
 )
