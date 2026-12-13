@@ -1150,6 +1150,7 @@ f_v5CheckStatus(bool enabled, bool ready, bool passed, string detail) =>
     string suffix = detail == "" ? "" : " " + detail
     not enabled ? "OFF" : not ready ? "WARMUP" + suffix : (passed ? "✅" : "❌") + suffix
 
+// Keep the status array in the same order as v5CheckLabels for table row alignment.
 f_v5EntryChecks(bool isLong) =>
     array.from(
          f_v5CheckStatus(true, true, isLong ? enableLongs : enableShorts, ""),
