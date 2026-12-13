@@ -1017,6 +1017,7 @@ if useHMMFilter and barstate.isconfirmed and not lcFillRecalculation and (na(hmm
             array.shift(hmmHistory)
         hmmObservationsSeen += 1
     else
+        // Missing observations break persistence without discarding the fitted parameters.
         hmmStateRun := 0
 bool hmmModelReady = useHMMFilter and hmmFitted and not na(hmmPredictionBar) and hmmPredictionBar == bar_index
 // An entry needs a fresh posterior, sufficient persistence and confidence, outside fill recalculations.
