@@ -1271,6 +1271,7 @@ bool newShortPosition = (
      strategy.position_size < 0 and
      strategy.position_size[1] >= 0
 )
+// Cash-loss protection can supply a stop even when ATR risk management is disabled.
 if newLongPosition
     float riskDistance = (
          riskAtr *
