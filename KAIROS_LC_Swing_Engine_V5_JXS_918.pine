@@ -760,6 +760,7 @@ if useLCFilter and barstate.isconfirmed and not lcFillRecalculation and (na(lcLa
                         array.push(lcVotes, array.get(lcHistoryLabels, candidateIndex))
                         array.push(lcVoteBarIds, candidateBar)
                         if array.size(lcVotes) > lcNeighborsCount
+                            // This threshold uses the queue's insertion order, not a sorted distance quantile.
                             int thresholdIndex = math.min(array.size(lcDistances) - 1, int(math.round(lcNeighborsCount * 3.0 / 4.0)))
                             lastDistance := array.get(lcDistances, thresholdIndex)
                             array.shift(lcDistances)
