@@ -713,6 +713,7 @@ varip int lcPrediction = 0
 varip int lcDirection = 0
 varip float lcLastObservedPosition = 0.0
 varip int lcLastObservedClosedTrades = 0
+// Position-size or closed-trade changes identify executions caused by fills.
 bool lcFillRecalculation = strategy.position_size != lcLastObservedPosition or strategy.closedtrades != lcLastObservedClosedTrades
 lcLastObservedPosition := strategy.position_size
 lcLastObservedClosedTrades := strategy.closedtrades
