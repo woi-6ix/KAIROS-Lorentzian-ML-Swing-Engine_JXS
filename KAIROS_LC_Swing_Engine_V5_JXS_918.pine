@@ -609,6 +609,7 @@ bool enableCashLossCap = input.bool(false, "Enable Maximum Cash Loss", group=GRO
 float maximumCashLoss = input.float(500, "Maximum Loss (account currency)", minval=1, step=25, group=GROUP_CASH, tooltip="Default 500 USD per open position. Uses strategy account currency. Cash protection remains enabled if Use Profit / Stop is disabled. A stop cannot guarantee this amount on gaps/slippage; fees are excluded.")
 bool showCashLossBox = input.bool(false, "Show Maximum Loss Box", group=GROUP_CASH, tooltip="Hide the box without disabling the cap. Use Enable Maximum Cash Loss to turn off protection.")
 string cashBoxPosition = input.string("Bottom Left", "Loss Box Position", options=["Bottom Left", "Bottom Right", "Top Left", "Top Right"], group=GROUP_CASH)
+// Translate the account-currency cap into symbol currency before counting affordable ticks.
 f_cashStopDistance(float quantity) =>
     float tickValue = quantity * syminfo.pointvalue * syminfo.mintick
     float cashTicks = tickValue > 0 ? math.floor(strategy.convert_to_symbol(maximumCashLoss) / tickValue) : na
