@@ -689,6 +689,7 @@ bool lcUse3 = lcFeatureCount >= 3 and lcEnableFeature3
 bool lcUse4 = lcFeatureCount >= 4 and lcEnableFeature4
 bool lcUse5 = lcFeatureCount >= 5 and lcEnableFeature5
 int lcActiveFeatureCount = (lcUse1 ? 1 : 0) + (lcUse2 ? 1 : 0) + (lcUse3 ? 1 : 0) + (lcUse4 ? 1 : 0) + (lcUse5 ? 1 : 0)
+// Disabled feature slots may be unavailable without blocking classification.
 bool lcFeaturesReady = (not lcUse1 or not na(lcFeature1)) and (not lcUse2 or not na(lcFeature2)) and (not lcUse3 or not na(lcFeature3)) and (not lcUse4 or not na(lcFeature4)) and (not lcUse5 or not na(lcFeature5))
 if barstate.isfirst and useLCFilter
     if lcActiveFeatureCount == 0
