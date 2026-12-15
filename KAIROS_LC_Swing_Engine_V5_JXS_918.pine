@@ -613,6 +613,7 @@ string cashBoxPosition = input.string("Bottom Left", "Loss Box Position", option
 f_cashStopDistance(float quantity) =>
     float tickValue = quantity * syminfo.pointvalue * syminfo.mintick
     float cashTicks = tickValue > 0 ? math.floor(strategy.convert_to_symbol(maximumCashLoss) / tickValue) : na
+    // Flooring the tick count keeps the theoretical stop distance within the cash budget.
     cashTicks * syminfo.mintick
 float proposedCashDistance = f_cashStopDistance(entryQuantity)
 bool entryQuantityReady = entryQuantity >= syminfo.mincontract and (not enableCashLossCap or (not na(proposedCashDistance) and proposedCashDistance >= syminfo.mintick))
