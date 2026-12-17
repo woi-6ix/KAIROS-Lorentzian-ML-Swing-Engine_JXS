@@ -893,6 +893,7 @@ f_hmmFit(array<float> observations, array<float> means, array<float> variances, 
         array<float> firstMoment = array.new<float>(3, 0.0)
         array<float> secondMoment = array.new<float>(3, 0.0)
         array<float> transitionCounts = array.new<float>(9, 0.0)
+        // Initialize the terminal backward weights equally before traversing earlier samples.
         array<float> beta = array.new<float>(3, 1.0)
         // Backward pass exists ONLY inside the historical training window.
         // It never revises emitted historical regime values or previous trades.
