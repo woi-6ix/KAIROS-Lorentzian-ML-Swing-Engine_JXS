@@ -826,6 +826,7 @@ f_hmmLogEmission(float observation, float mean, float variance) =>
 
 f_hmmEmissions(float observation, array<float> means, array<float> variances) =>
     array<float> emissions = array.new<float>(3, 0.0)
+    // Track the largest log likelihood to stabilize exponentiation across states.
     float maxLog = -1e100
     for state = 0 to 2
         float logValue = f_hmmLogEmission(observation, array.get(means, state), array.get(variances, state))
