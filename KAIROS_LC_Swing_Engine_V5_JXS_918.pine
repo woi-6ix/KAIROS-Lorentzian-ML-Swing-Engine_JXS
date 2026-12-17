@@ -856,6 +856,7 @@ f_hmmForward(float observation, array<float> previous, array<float> means, array
 f_hmmFit(array<float> observations, array<float> means, array<float> variances, array<float> transitions, int iterations, float varianceFloor) =>
     int sampleCount = array.size(observations)
     float sampleMean = array.avg(observations)
+    // Bound the initial variance away from zero for nearly constant training windows.
     float sampleVariance = math.max(array.variance(observations), varianceFloor)
     // Deterministic initialization on prior data only. No random seed or future fit.
     for state = 0 to 2
