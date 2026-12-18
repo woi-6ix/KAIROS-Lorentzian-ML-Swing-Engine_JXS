@@ -98,6 +98,7 @@ bool sessionValid = startOfDay < endOfDay
 int barCloseMinute =
      hour(time_close, tradeTimezone) * 60 +
      minute(time_close, tradeTimezone)
+// The opening minute is inclusive but the end minute is excluded from new-entry eligibility.
 bool inTradingSession = (
      timeframe.isintraday and
      sessionValid and
