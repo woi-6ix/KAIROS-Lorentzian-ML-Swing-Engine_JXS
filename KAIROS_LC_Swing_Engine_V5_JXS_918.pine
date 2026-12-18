@@ -1333,6 +1333,7 @@ if newShortPosition
 // ============================================================================
 // 2R / ATR / CASH EXITS
 // ============================================================================
+// A cash-only exit can have an undefined limit; the stop remains the active protection.
 if (
      (useRiskManagement or enableCashLossCap) and
      strategy.position_size > 0 and
