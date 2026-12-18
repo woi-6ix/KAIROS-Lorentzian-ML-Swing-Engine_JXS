@@ -954,6 +954,7 @@ f_hmmFit(array<float> observations, array<float> means, array<float> variances, 
     array<float> oldMeans = array.copy(means)
     array<float> oldVariances = array.copy(variances)
     array<float> oldTransitions = array.copy(transitions)
+    // Reorder initial state probabilities using the same permutation as the fitted means.
     array<float> sortedStart = array.new<float>(3, 0.0)
     for state = 0 to 2
         int oldState = array.get(stateOrder, state)
