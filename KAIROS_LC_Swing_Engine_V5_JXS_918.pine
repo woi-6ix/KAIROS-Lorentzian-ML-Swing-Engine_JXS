@@ -1418,6 +1418,7 @@ if (
 // ============================================================================
 // CHART SIGNALS
 // ============================================================================
+// Plotted signals describe filter-qualified setups, not necessarily filled orders.
 plotshape(
      longEntrySignal,
      title="KAIROS V5 Long Signal",
