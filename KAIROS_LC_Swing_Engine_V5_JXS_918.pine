@@ -970,6 +970,7 @@ f_hmmFit(array<float> observations, array<float> means, array<float> variances, 
             array<float> emission = f_hmmEmissions(array.get(observations, sampleIndex), means, variances)
             float total = 0.0
             for state = 0 to 2
+                // Weight the reordered initial probability by the first observation likelihood.
                 float weight = array.get(sortedStart, state) * array.get(emission, state)
                 array.set(tail, state, weight)
                 total += weight
