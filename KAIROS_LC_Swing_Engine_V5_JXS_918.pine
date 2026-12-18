@@ -1032,6 +1032,7 @@ if useHMMFilter and barstate.isconfirmed and not lcFillRecalculation and (na(hmm
     else
         // Missing observations break persistence without discarding the fitted parameters.
         hmmStateRun := 0
+// A fitted model alone is insufficient: the posterior must belong to this chart bar.
 bool hmmModelReady = useHMMFilter and hmmFitted and not na(hmmPredictionBar) and hmmPredictionBar == bar_index
 // An entry needs a fresh posterior, sufficient persistence and confidence, outside fill recalculations.
 bool hmmEntryReady = hmmModelReady and not lcFillRecalculation and hmmStateRun >= hmmConfirmationBars and hmmConfidence >= hmmMinimumConfidence
