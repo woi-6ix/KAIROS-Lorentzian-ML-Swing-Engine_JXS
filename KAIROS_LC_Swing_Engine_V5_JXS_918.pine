@@ -590,6 +590,7 @@ var float shortTarget = na
 // ============================================================================
 string GROUP_SIZE = "V5 Entry Quantity"
 float entryQuantityInput = input.float(2500.0, "Entry Quantity / Shares", minval=0.001, step=1, group=GROUP_SIZE, tooltip="Underlying shares/contracts per new position. Rounded down to the symbol minimum. This input overrides the quantity in strategy Properties. Reversals close the existing position and open this quantity in the new direction.")
+// Round down to the symbol lot increment rather than increasing the configured exposure.
 float entryQuantity = math.floor(entryQuantityInput / syminfo.mincontract) * syminfo.mincontract
 string GROUP_CASH = "V5 Maximum Stop Loss"
 bool enableCashLossCap = input.bool(false, "Enable Maximum Cash Loss", group=GROUP_CASH)
