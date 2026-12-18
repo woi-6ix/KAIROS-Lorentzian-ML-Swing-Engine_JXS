@@ -1406,6 +1406,7 @@ if (
 // ============================================================================
 // RESET RISK LEVELS AFTER EXIT
 // ============================================================================
+// Clear stored bracket prices on transition to flat so the next position starts with fresh levels.
 if (
      strategy.position_size == 0 and
      strategy.position_size[1] != 0
