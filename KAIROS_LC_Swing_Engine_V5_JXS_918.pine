@@ -1057,6 +1057,7 @@ bool longEMAEntryPass = not useEMAEntryFilter or (not na(emaEntryValue) and clos
 bool shortEMAEntryPass = not useEMAEntryFilter or (not na(emaEntryValue) and close < emaEntryValue)
 bool longSMAEntryPass = not useSMAEntryFilter or (not na(smaEntryValue) and close > smaEntryValue)
 bool shortSMAEntryPass = not useSMAEntryFilter or (not na(smaEntryValue) and close < smaEntryValue)
+// Combine all enabled directional gates with the shared environment condition.
 bool longV4FiltersPass = longLCFilterPass and longMLPredictionPass and longEMAEntryPass and longSMAEntryPass and lcEnvironmentPass and longHMMFilterPass
 bool shortV4FiltersPass = shortLCFilterPass and shortMLPredictionPass and shortEMAEntryPass and shortSMAEntryPass and lcEnvironmentPass and shortHMMFilterPass
 plot(useEMAEntryFilter and showEMAEntryLine ? emaEntryValue : na, title="KAIROS V5 EMA Entry Filter", color=color.new(cGold, 25), linewidth=1)
