@@ -1216,6 +1216,7 @@ var array<string> v5CheckLabels = array.from(
      "Quantity / cash stop",
      "All entry conditions"
 )
+// A dash denotes an unpopulated checklist snapshot, rather than a failed entry gate.
 varip array<string> v5LiveLongChecks = array.new<string>(V5_CHECK_COUNT, "—")
 varip array<string> v5LiveShortChecks = array.new<string>(V5_CHECK_COUNT, "—")
 varip array<string> v5PendingChecks = array.new<string>(V5_CHECK_COUNT, "—")
