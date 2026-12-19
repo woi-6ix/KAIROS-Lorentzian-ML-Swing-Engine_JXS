@@ -1447,6 +1447,7 @@ plotshape(
      size=size.small,
      text="K S"
 )
+// Line-break plots leave gaps when no corresponding position is open.
 plot(
      showRiskLevels and
      strategy.position_size > 0
