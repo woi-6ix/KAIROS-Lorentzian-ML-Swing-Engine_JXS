@@ -1400,6 +1400,7 @@ if (
 // ============================================================================
 // SESSION CUTOFF
 // ============================================================================
+// The cutoff closes an existing position without requiring a new opposing signal.
 if (
      closeAtSessionEnd and
      sessionCutoffBar and
