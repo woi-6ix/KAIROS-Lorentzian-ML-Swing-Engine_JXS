@@ -1162,6 +1162,7 @@ const int V5_CHECK_COUNT = 21
 const int V5_CHECK_START = 25
 const int V5_STATS_ROWS = V5_CHECK_START + 2 + V5_CHECK_COUNT
 
+// Disabled checks take precedence over warmup and pass/fail states.
 f_v5CheckStatus(bool enabled, bool ready, bool passed, string detail) =>
     string suffix = detail == "" ? "" : " " + detail
     not enabled ? "OFF" : not ready ? "WARMUP" + suffix : (passed ? "✅" : "❌") + suffix
