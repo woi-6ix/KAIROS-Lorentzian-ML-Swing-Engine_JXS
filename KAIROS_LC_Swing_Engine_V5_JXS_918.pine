@@ -1241,6 +1241,7 @@ if v5PendingDirection != 0 and strategy.position_size != 0 and strategy.opentrad
         // Copy the submitted checks so later pending snapshots cannot replace the recorded fill.
         v5LastFillChecks := array.copy(v5PendingChecks)
         v5LastFillDirection := v5PendingDirection
+        // Keep the submission timestamp distinct from the actual entry timestamp.
         v5LastFillSignalTime := v5PendingTime
         v5LastFillTime := strategy.opentrades.entry_time(v5OpenIndex)
         v5LastFillPrice := strategy.opentrades.entry_price(v5OpenIndex)
