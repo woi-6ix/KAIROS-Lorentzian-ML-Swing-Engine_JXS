@@ -1747,6 +1747,7 @@ if strategy.position_size != 0 and strategy.opentrades > 0
     if entryFilledThisBar and entryNotYetAlerted
         lastKairosEntryAlertKey := entryAlertKey
         bool directionEnabled = filledLong ? alertLongTrades : alertShortTrades
+        // Historical fills update the deduplication state but do not emit alerts.
         if barstate.isrealtime and enableTradeAlerts and directionEnabled
             string entryMessage = (
                  "KAIROS LC V5 " + directionText + " FILLED" +
