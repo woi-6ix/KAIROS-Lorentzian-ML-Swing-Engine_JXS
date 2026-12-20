@@ -1638,6 +1638,7 @@ if barstate.islastconfirmedhistory or barstate.islast
             f_kairosStatsRow(statsTable, 15, "EMA " + str.tostring(emaEntryLength), emaFilterText, useEMAEntryFilter ? (close > emaEntryValue ? cGreen : close < emaEntryValue ? cRed : cGray) : cGray, statsTextSize)
             f_kairosStatsRow(statsTable, 16, "SMA " + str.tostring(smaEntryLength), smaFilterText, useSMAEntryFilter ? (close > smaEntryValue ? cGreen : close < smaEntryValue ? cRed : cGray) : cGray, statsTextSize)
         else
+            // Remove old ML values when their optional display panel is hidden.
             table.clear(statsTable, 0, 12, 1, 16)
         if showRegimeStats
             string lcRegimeText = not useLCRegimeFilter ? "DISABLED" : lcRegimePass ? "PASS / TRENDING" : "BLOCK / RANGE"
