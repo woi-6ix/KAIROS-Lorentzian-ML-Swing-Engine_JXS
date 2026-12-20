@@ -1578,6 +1578,7 @@ if barstate.islastconfirmedhistory or barstate.islast
         int winningTrades = strategy.wintrades
         int losingTrades = strategy.losstrades
         int evenTrades = strategy.eventrades
+        // Breakeven trades remain in the win-rate denominator; open positions are excluded.
         float winRate = closedTrades > 0 ? winningTrades * 100.0 / closedTrades : na
         float grossLossAbs = math.abs(strategy.grossloss)
         float profitFactor = grossLossAbs > 0 ? strategy.grossprofit / grossLossAbs : na
