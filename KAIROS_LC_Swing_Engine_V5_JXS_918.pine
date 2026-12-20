@@ -1524,6 +1524,7 @@ statsTextSize = switch statsFont
 color statsBackground = color.new(cNavy, 10)
 color statsHeader = color.new(cNavy, 10)
 color statsBorder = color.new(cGold, 70)
+// Reuse one persistent table; update its cells rather than constructing a new table each bar.
 var table statsTable = table.new(
      statsTablePosition,
      2,
