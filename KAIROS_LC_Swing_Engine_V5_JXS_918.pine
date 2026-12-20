@@ -1736,6 +1736,7 @@ if strategy.position_size != 0 and strategy.opentrades > 0
     float actualEntryPrice = strategy.opentrades.entry_price(openTradeIndex)
     bool filledLong = strategy.position_size > 0
     string directionText = filledLong ? "LONG" : "SHORT"
+    // Include entry time, closed-trade count and direction in the fill identity.
     string entryAlertKey = (
          str.tostring(entryTime) + "|" +
          str.tostring(strategy.closedtrades) + "|" +
