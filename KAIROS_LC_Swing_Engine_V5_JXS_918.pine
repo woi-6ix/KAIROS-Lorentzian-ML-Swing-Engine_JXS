@@ -1628,6 +1628,7 @@ if barstate.islastconfirmedhistory or barstate.islast
             string lcDirectionText = not useLCFilter ? "DISABLED" : not lcModelReady ? "WARMUP / NO DATA" : lcDirection == 1 ? "LONG" : lcDirection == -1 ? "SHORT" : "NEUTRAL"
             color lcDirectionColor = useLCFilter and lcModelReady ? (lcDirection == 1 ? cGreen : lcDirection == -1 ? cRed : cGray) : cGray
             string mlVoteText = not useLCFilter ? "DISABLED" : not lcModelReady ? "—" : str.tostring(lcPrediction) + " / " + str.tostring(lcNeighborsUsed)
+            // Show raw votes even when the optional vote threshold is disabled.
             mlVoteText += useLCFilter and not useMLPredictionFilter ? " · threshold OFF" : ""
             string emaFilterText = not useEMAEntryFilter ? "DISABLED" : na(emaEntryValue) ? "WARMUP" : close > emaEntryValue ? "BULL" : close < emaEntryValue ? "BEAR" : "NEUTRAL"
             string smaFilterText = not useSMAEntryFilter ? "DISABLED" : na(smaEntryValue) ? "WARMUP" : close > smaEntryValue ? "BULL" : close < smaEntryValue ? "BEAR" : "NEUTRAL"
