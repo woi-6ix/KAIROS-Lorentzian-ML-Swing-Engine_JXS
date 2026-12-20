@@ -1651,6 +1651,7 @@ if barstate.islastconfirmedhistory or barstate.islast
             f_kairosStatsRow(statsTable, 21, "HMM Entry Gate", hmmGateText, longHMMFilterPass and useHMMFilter ? cGreen : shortHMMFilterPass and useHMMFilter ? cRed : cGray, statsTextSize)
             f_kairosStatsRow(statsTable, 22, "HMM History / Fits", not useHMMFilter ? "DISABLED" : str.tostring(array.size(hmmHistory)) + "/" + str.tostring(hmmTrainingBars) + " · " + str.tostring(hmmFitCount), color.white, statsTextSize)
             f_kairosStatsRow(statsTable, 23, "HMM Means B / N / U", useHMMFilter and hmmFitted ? f_kairosNumber(array.get(hmmMeans, 0)) + " / " + f_kairosNumber(array.get(hmmMeans, 1)) + " / " + f_kairosNumber(array.get(hmmMeans, 2)) : "—", color.white, statsTextSize)
+            // Convert fitted emission variances to standard deviations for display.
             f_kairosStatsRow(statsTable, 24, "HMM Std B / N / U", useHMMFilter and hmmFitted ? f_kairosNumber(math.sqrt(array.get(hmmVariances, 0))) + " / " + f_kairosNumber(math.sqrt(array.get(hmmVariances, 1))) + " / " + f_kairosNumber(math.sqrt(array.get(hmmVariances, 2))) : "—", color.white, statsTextSize)
         else
             table.clear(statsTable, 0, 17, 1, 24)
