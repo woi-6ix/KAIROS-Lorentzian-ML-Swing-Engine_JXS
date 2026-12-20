@@ -1771,6 +1771,7 @@ var table cashLossTable = table.new(cashTablePosition, 2, 7, bgcolor=statsBackgr
 if barstate.islastconfirmedhistory or barstate.islast
     if showCashLossBox
         float effectiveStop = strategy.position_size > 0 ? longStop : strategy.position_size < 0 ? shortStop : na
+        // This is an absolute price-distance estimate in account currency, not a guaranteed realized loss.
         float protectedLoss = not na(effectiveStop) and strategy.position_size != 0 ? strategy.convert_to_account(math.abs(strategy.position_avg_price - effectiveStop) * math.abs(strategy.position_size) * syminfo.pointvalue) : na
         table.cell(cashLossTable, 0, 0, "KAIROS LC V5", text_color=cGold, bgcolor=statsHeader, text_size=statsTextSize, text_font_family=statsFontFamily)
         table.cell(cashLossTable, 1, 0, "LOSS CONTROL", text_color=cSilver, bgcolor=statsHeader, text_size=statsTextSize, text_font_family=statsFontFamily)
