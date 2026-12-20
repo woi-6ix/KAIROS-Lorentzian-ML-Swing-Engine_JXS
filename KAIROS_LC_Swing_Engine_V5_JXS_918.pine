@@ -1584,6 +1584,7 @@ if barstate.islastconfirmedhistory or barstate.islast
         float profitFactor = grossLossAbs > 0 ? strategy.grossprofit / grossLossAbs : na
         float averageTrade = closedTrades > 0 ? strategy.netprofit / closedTrades : na
         float netReturn = strategy.initial_capital > 0 ? strategy.netprofit / strategy.initial_capital * 100.0 : na
+        // Avoid an undefined profit factor when there is no gross loss to divide by.
         string profitFactorText = grossLossAbs > 0 ? f_kairosNumber(profitFactor) : strategy.grossprofit > 0 ? "No losses" : "—"
         string positionText = strategy.position_size > 0 ? "LONG" : strategy.position_size < 0 ? "SHORT" : "FLAT"
         color positionColor = strategy.position_size > 0 ? cGreen : strategy.position_size < 0 ? cRed : color.silver
