@@ -1663,6 +1663,7 @@ if barstate.islastconfirmedhistory or barstate.islast
             string v5ModeLabel = v5ShowLastFill ? "LAST FILLED TRADE" : "CURRENT BAR · L / S"
             table.cell(statsTable, 0, V5_CHECK_START, "ENTRY CHECKLIST", text_color=cGold, bgcolor=statsHeader, text_size=v5CheckSize, text_font_family=statsFontFamily, text_halign=text.align_left)
             table.cell(statsTable, 1, V5_CHECK_START, v5ModeLabel, text_color=cSilver, bgcolor=statsHeader, text_size=v5CheckSize, text_font_family=statsFontFamily, text_halign=text.align_right)
+            // Use the configured trading timezone to render decision or submission time.
             int v5ShownTime = v5ShowLastFill ? v5LastFillSignalTime : v5DecisionTime
             string v5TimeText = v5HasSnapshot and not na(v5ShownTime) ? str.format_time(v5ShownTime, "MM-dd HH:mm", tradeTimezone) : "—"
             string v5Context = v5ShowLastFill ? (v5LastFillDirection == 1 ? "LONG" : "SHORT") : "CONFIRMED BAR"
