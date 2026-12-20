@@ -1510,6 +1510,7 @@ string statsFont = input.string(
      group=GROUP_STATS
 )
 string statsFontFamilyInput = input.string("Monospace", "Table Font Family", options=["Default", "Monospace"], group=GROUP_STATS)
+// Map the user-facing font choice to the Pine table font constant.
 string statsFontFamily = statsFontFamilyInput == "Monospace" ? font.family_monospace : font.family_default
 statsTablePosition = switch statsPosition
     "Bottom Right" => position.bottom_right
