@@ -94,6 +94,7 @@ int effectiveEndMinute = nov10Override ? 30 : endMinute
 // Compare session bounds as minutes since local midnight.
 int startOfDay = startHour * 60 + startMinute
 int endOfDay = effectiveEndHour * 60 + effectiveEndMinute
+// Same-day session bounds must be ordered; overnight windows are not supported by this gate.
 bool sessionValid = startOfDay < endOfDay
 int barCloseMinute =
      hour(time_close, tradeTimezone) * 60 +
