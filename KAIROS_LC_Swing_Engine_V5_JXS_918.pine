@@ -277,6 +277,7 @@ float minSlopeAtr = input.float(
 float slopeAtr = ta.atr(
      slopeAtrLength
 )
+// Measure displacement across the full slope lookback, not the average change per bar.
 float kernelSlopeRaw = (
      yhat1 -
      yhat1[slopeLookbackBars]
