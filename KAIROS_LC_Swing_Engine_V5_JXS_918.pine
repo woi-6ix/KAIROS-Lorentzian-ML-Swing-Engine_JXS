@@ -422,6 +422,7 @@ float vpRange = math.max(
 float vpBody = math.abs(
      close - open
 )
+// Express the close's location relative to the candle low using the guarded range denominator.
 float vpCloseLocation = (
      (close - low) /
      vpRange
