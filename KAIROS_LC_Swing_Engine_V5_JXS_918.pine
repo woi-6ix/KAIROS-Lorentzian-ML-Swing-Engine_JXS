@@ -236,6 +236,7 @@ color kernelColor = (
      ? cRed
      : cGray
 )
+// Hiding this line affects chart rendering only; the kernel estimates still drive the filters.
 plot(
      showKernel ? yhat1 : na,
      title="KAIROS V5 Kernel Regression",
