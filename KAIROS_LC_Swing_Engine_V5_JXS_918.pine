@@ -107,6 +107,7 @@ bool inTradingSession = (
      barCloseMinute >= startOfDay and
      barCloseMinute < endOfDay
 )
+// Construct the cutoff for the bar's local calendar date rather than comparing UTC hours.
 int cutoffTimestamp = timestamp(
      tradeTimezone,
      year(time_close, tradeTimezone),
