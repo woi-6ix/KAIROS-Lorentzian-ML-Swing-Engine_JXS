@@ -521,6 +521,7 @@ bool bearPushConfirmed = (
          bearPushAge < bullPushAge
      )
 )
+// These markers show push candles themselves, not the subsequent entry confirmation window.
 plotshape(
      showVolatilityPush and
      bullVolatilityPush,
