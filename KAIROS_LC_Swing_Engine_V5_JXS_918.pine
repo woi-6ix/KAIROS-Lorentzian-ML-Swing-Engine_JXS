@@ -431,6 +431,7 @@ float vpVolumeAverage = ta.sma(
      volume,
      vpVolumeLength
 )
+// Fast-to-slow ATR compares short-term volatility with its slower reference level.
 float vpAtrRatio = (
      vpSlowAtr > 0
      ? vpFastAtr / vpSlowAtr
