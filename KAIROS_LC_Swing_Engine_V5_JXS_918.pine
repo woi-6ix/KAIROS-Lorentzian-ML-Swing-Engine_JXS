@@ -476,6 +476,7 @@ int vpScore = (
 bool vpQualified = (
      vpScore >= vpMinScore
 )
+// Volatility qualification and directional candle shape are separate requirements.
 bool bullDirectionalCandle = (
      close > open and
      vpCloseLocation >= vpBullCloseLocation and
