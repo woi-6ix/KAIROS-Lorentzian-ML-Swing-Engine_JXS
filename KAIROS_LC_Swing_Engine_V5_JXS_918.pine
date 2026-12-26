@@ -442,6 +442,7 @@ float vpRangeAtr = (
      ? vpRange / vpSlowAtr
      : 0.0
 )
+// The baseline is the rolling volume average, not the previous bar's volume.
 float vpVolumeRatio = (
      vpVolumeAverage > 0
      ? volume / vpVolumeAverage
