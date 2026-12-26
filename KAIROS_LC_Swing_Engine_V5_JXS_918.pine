@@ -453,6 +453,7 @@ float vpBodyAtr = (
      ? vpBody / vpSlowAtr
      : 0.0
 )
+// Body fraction distinguishes directional candles from candles dominated by wicks.
 float vpBodyRange = (
      vpRange > 0
      ? vpBody / vpRange
