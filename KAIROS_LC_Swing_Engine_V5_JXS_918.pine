@@ -681,6 +681,7 @@ float lcFeature2 = f_lcFeature(lcFeature2Type, lcFeature2A, lcFeature2B)
 float lcFeature3 = f_lcFeature(lcFeature3Type, lcFeature3A, lcFeature3B)
 float lcFeature4 = f_lcFeature(lcFeature4Type, lcFeature4A, lcFeature4B)
 float lcFeature5 = f_lcFeature(lcFeature5Type, lcFeature5A, lcFeature5B)
+// Slot participation requires both inclusion in the configured prefix and its individual switch.
 bool lcUse1 = lcFeatureCount >= 1 and lcEnableFeature1
 bool lcUse2 = lcFeatureCount >= 2 and lcEnableFeature2
 bool lcUse3 = lcFeatureCount >= 3 and lcEnableFeature3
