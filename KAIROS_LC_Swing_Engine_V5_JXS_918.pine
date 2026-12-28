@@ -776,6 +776,7 @@ if useLCFilter and barstate.isconfirmed and not lcFillRecalculation and (na(lcLa
         // short=-1: source[4] < source => short; source[4] > source => long.
         // These are known historical labels, never future-bar references.
         int trainingLabel = lcTrainingSource[4] < lcTrainingSource ? -1 : lcTrainingSource[4] > lcTrainingSource ? 1 : 0
+        // Store each feature at the same index as its label and source bar for later distance queries.
         array.push(lcHistory1, lcFeature1)
         array.push(lcHistory2, lcFeature2)
         array.push(lcHistory3, lcFeature3)
