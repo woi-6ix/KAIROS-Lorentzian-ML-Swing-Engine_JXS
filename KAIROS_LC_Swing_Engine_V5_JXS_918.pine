@@ -732,6 +732,7 @@ f_lcDistance(int index) =>
     distance
 if useLCFilter and barstate.isconfirmed and not lcFillRecalculation and (na(lcLastProcessedBar) or lcLastProcessedBar != bar_index)
     lcLastProcessedBar := bar_index
+    // Invalidate the freshness marker at the start of each confirmed-bar calculation.
     lcPredictionBar := na
     if lcFeaturesReady and not na(lcTrainingSource[4]) and not na(lcTrainingSource)
         int oldestAllowedBar = math.max(0, bar_index - lcHistoryBars)
