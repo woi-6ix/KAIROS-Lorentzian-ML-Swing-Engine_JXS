@@ -763,6 +763,7 @@ if useLCFilter and barstate.isconfirmed and not lcFillRecalculation and (na(lcLa
                             // This threshold uses the queue's insertion order, not a sorted distance quantile.
                             int thresholdIndex = math.min(array.size(lcDistances) - 1, int(math.round(lcNeighborsCount * 3.0 / 4.0)))
                             lastDistance := array.get(lcDistances, thresholdIndex)
+                            // Evict the oldest accepted entry together with its label and bar identifier.
                             array.shift(lcDistances)
                             array.shift(lcVotes)
                             array.shift(lcVoteBarIds)
