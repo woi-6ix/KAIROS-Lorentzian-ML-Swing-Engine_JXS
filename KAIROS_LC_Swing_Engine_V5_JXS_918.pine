@@ -784,6 +784,7 @@ if useLCFilter and barstate.isconfirmed and not lcFillRecalculation and (na(lcLa
         array.push(lcHistory5, lcFeature5)
         array.push(lcHistoryLabels, trainingLabel)
         array.push(lcHistoryBarIds, bar_index)
+        // Maintain a bounded sample buffer even when some bars do not supply valid features.
         if array.size(lcHistoryLabels) > lcHistoryBars
             array.shift(lcHistory1)
             array.shift(lcHistory2)
