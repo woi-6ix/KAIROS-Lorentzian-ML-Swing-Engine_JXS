@@ -802,6 +802,7 @@ bool lcEntryReady = lcModelReady and not lcFillRecalculation
 float lcVoteStrength = lcNeighborsUsed > 0 ? math.abs(lcPrediction) * 100.0 / lcNeighborsUsed : na
 bool longLCFilterPass = not useLCFilter or (lcEntryReady and lcDirection == 1)
 bool shortLCFilterPass = not useLCFilter or (lcEntryReady and lcDirection == -1)
+// The optional vote threshold is a second directional condition, separate from the persistent direction state.
 bool longMLPredictionPass = not useLCFilter or not useMLPredictionFilter or (lcEntryReady and lcPrediction >= minMLPredictionVotes)
 bool shortMLPredictionPass = not useLCFilter or not useMLPredictionFilter or (lcEntryReady and lcPrediction <= -minMLPredictionVotes)
 // ============================================================================
