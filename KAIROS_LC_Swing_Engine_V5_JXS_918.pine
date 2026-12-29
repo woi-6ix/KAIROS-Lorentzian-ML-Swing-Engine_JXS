@@ -1074,6 +1074,7 @@ plot(useHMMFilter and showHMMDataWindow and hmmModelReady ? array.get(hmmPosteri
 plot(useHMMFilter and showHMMDataWindow and hmmModelReady ? array.get(hmmPosterior, 2) * 100 : na, title="KAIROS V5 HMM Bull Probability (%)", display=display.data_window)
 // END V5 REGIME MODULE
 
+// Both moving averages are computed even when their entry gates are switched off.
 float emaEntryValue = ta.ema(close, emaEntryLength)
 float smaEntryValue = ta.sma(close, smaEntryLength)
 // Enabled moving-average gates require a populated average and a strict price comparison.
