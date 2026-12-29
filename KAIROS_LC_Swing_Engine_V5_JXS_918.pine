@@ -926,6 +926,7 @@ f_hmmFit(array<float> observations, array<float> means, array<float> variances, 
                 gammaTotal += array.get(alpha, sample * 3 + state) * array.get(beta, state)
             float observation = array.get(observations, sample)
             for state = 0 to 2
+                // Gamma is the normalized state responsibility within the historical training window.
                 float gamma = array.get(alpha, sample * 3 + state) * array.get(beta, state) / math.max(gammaTotal, 1e-100)
                 array.set(occupancy, state, array.get(occupancy, state) + gamma)
                 array.set(firstMoment, state, array.get(firstMoment, state) + gamma * observation)
