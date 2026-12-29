@@ -1275,6 +1275,7 @@ if v5PendingDirection != 0 and strategy.position_size != 0 and strategy.opentrad
         v5PendingDirection := 0
 
 if barstate.isconfirmed and not lcFillRecalculation and (na(v5DecisionBar) or v5DecisionBar != bar_index)
+    // Keep both direction checklists available from the same confirmed decision bar.
     v5LiveLongChecks := f_v5EntryChecks(true)
     v5LiveShortChecks := f_v5EntryChecks(false)
     v5DecisionBar := bar_index
