@@ -882,6 +882,7 @@ f_hmmFit(array<float> observations, array<float> means, array<float> variances, 
     for state = 0 to 2
         array.set(means, state, sampleMean + (state - 1) * math.sqrt(sampleVariance))
         array.set(variances, state, sampleVariance)
+        // Initialize a persistent regime prior: each transition row sums to one.
         for nextState = 0 to 2
             array.set(transitions, state * 3 + nextState, state == nextState ? 0.95 : 0.025)
     // Begin each fit with equal initial state probabilities before EM updates them.
