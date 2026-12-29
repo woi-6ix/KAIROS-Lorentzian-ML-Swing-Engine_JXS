@@ -1287,6 +1287,7 @@ if canEnterLong or canEnterShort
     bool v5SubmittingLong = canEnterLong
     v5PendingChecks := f_v5EntryChecks(v5SubmittingLong)
     v5PendingDirection := v5SubmittingLong ? 1 : -1
+    // Record the chart bar alongside the signal time to match subsequent fills.
     v5PendingBar := bar_index
     v5PendingTime := time_close
 // END V5 ENTRY CHECKLIST STATE
