@@ -1111,6 +1111,7 @@ barcolor(
 )
 // Calculate ATR on every execution to keep its series history consistent.
 float lcVisualAtr = ta.atr(1)
+// Offset prediction text by one bar's ATR above or below the candle.
 float lcVisualLabelY = lcPrediction > 0 ? high + lcVisualAtr : low - lcVisualAtr
 string lcVisualLabelStyle = lcPrediction > 0 ? label.style_label_down : label.style_label_up
 // Ordinary var follows label rollback on realtime bars. If TradingView rolls
