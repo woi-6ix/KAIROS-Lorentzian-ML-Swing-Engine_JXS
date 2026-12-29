@@ -1044,6 +1044,7 @@ if useHMMFilter and barstate.isconfirmed and not lcFillRecalculation and (na(hmm
             // Persistence counts successive winning states, restarting at one on a change.
             hmmStateRun := nextState == hmmState ? hmmStateRun + 1 : 1
             hmmState := nextState
+            // Confidence is the posterior weight of the winning latent state, not trade success probability.
             hmmConfidence := array.get(hmmPosterior, nextState)
             hmmPredictionBar := bar_index
         // Bound history and append only AFTER fitting/scoring this bar.
