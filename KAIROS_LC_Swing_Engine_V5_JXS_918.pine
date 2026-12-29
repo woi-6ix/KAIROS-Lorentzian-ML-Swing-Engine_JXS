@@ -1066,6 +1066,7 @@ bool shortHMMFilterPass = not useHMMFilter or (hmmEntryReady and hmmState == 0 a
 string hmmStateName = hmmState == 0 and array.get(hmmMeans, 0) < -hmmMinimumDrift ? "BEARISH" : hmmState == 2 and array.get(hmmMeans, 2) > hmmMinimumDrift ? "BULLISH" : "NEUTRAL / RANGE"
 color hmmRegimeColor = hmmStateName == "BEARISH" ? cRed : hmmStateName == "BULLISH" ? cGreen : cGray
 bgcolor(useHMMFilter and showHMMBackground and hmmModelReady ? color.new(hmmRegimeColor, 92) : na, title="KAIROS V5 HMM Regime")
+// Subtracting one maps the three zero-based state indices to -1, 0 and +1 for display.
 plot(useHMMFilter and showHMMDataWindow and hmmModelReady ? hmmState - 1 : na, title="KAIROS V5 HMM State (-1/0/+1)", display=display.data_window)
 plot(useHMMFilter and showHMMDataWindow and hmmModelReady ? hmmConfidence * 100 : na, title="KAIROS V5 HMM State Probability (%)", display=display.data_window)
 plot(useHMMFilter and showHMMDataWindow and hmmModelReady ? array.get(hmmPosterior, 0) * 100 : na, title="KAIROS V5 HMM Bear Probability (%)", display=display.data_window)
