@@ -868,6 +868,7 @@ f_hmmForward(float observation, array<float> previous, array<float> means, array
         float weight = prior * array.get(emissions, nextState)
         array.set(posterior, nextState, weight)
         total += weight
+    // Normalize observation-weighted state probabilities with a numerical denominator floor.
     for state = 0 to 2
         array.set(posterior, state, array.get(posterior, state) / math.max(total, 1e-100))
     posterior
