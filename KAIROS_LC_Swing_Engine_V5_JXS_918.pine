@@ -956,6 +956,7 @@ f_hmmFit(array<float> observations, array<float> means, array<float> variances, 
             // Keep existing emission parameters when expected state occupancy is negligible.
             if weight > 1e-6
                 float mean = array.get(firstMoment, state) / weight
+                // Recover variance from the second moment minus the squared first moment.
                 float variance = array.get(secondMoment, state) / weight - mean * mean
                 array.set(means, state, mean)
                 array.set(variances, state, math.max(variance, varianceFloor))
