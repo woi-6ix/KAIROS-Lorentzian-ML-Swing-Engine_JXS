@@ -1096,6 +1096,7 @@ plot(useLCFilter and showMLDataWindow and lcModelReady ? lcVoteStrength : na, ti
 bool lcVisualReady = useLCFilter and lcModelReady and barstate.isconfirmed
 // Saturate the color scale at ten absolute votes while preserving the full prediction label.
 int lcVisualStrength = math.min(math.abs(lcPrediction), 10)
+// Higher capped vote strength reduces the base color transparency.
 int lcVisualTransparency = math.max(0, 90 - lcVisualStrength * 10)
 color lcVisualPredictionColor = (
      lcPrediction > 0
