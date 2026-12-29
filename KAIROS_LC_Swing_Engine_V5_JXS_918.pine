@@ -1376,6 +1376,7 @@ if (
      strategy.position_size > 0 and
      not na(longStop)
 )
+    // Bind the bracket to the named long entry rather than every open trade.
     strategy.exit(
          "KAIROS V5 Long Risk Exit",
          from_entry="KAIROS V5 Long",
