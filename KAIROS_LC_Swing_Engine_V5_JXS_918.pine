@@ -1807,6 +1807,7 @@ cashTablePosition = switch cashBoxPosition
 var table cashLossTable = table.new(cashTablePosition, 2, 7, bgcolor=statsBackground, frame_color=color.new(cGold, 45), frame_width=2, border_color=statsBorder, border_width=1)
 if barstate.islastconfirmedhistory or barstate.islast
     if showCashLossBox
+        // Select the stored stop for the current position direction; a flat position has no effective stop.
         float effectiveStop = strategy.position_size > 0 ? longStop : strategy.position_size < 0 ? shortStop : na
         // This is an absolute price-distance estimate in account currency, not a guaranteed realized loss.
         float protectedLoss = not na(effectiveStop) and strategy.position_size != 0 ? strategy.convert_to_account(math.abs(strategy.position_avg_price - effectiveStop) * math.abs(strategy.position_size) * syminfo.pointvalue) : na
