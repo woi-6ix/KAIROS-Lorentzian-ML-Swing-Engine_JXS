@@ -1568,6 +1568,7 @@ var table statsTable = table.new(
      border_width=1
 )
 // Text formatting helpers.
+// Render unavailable numeric statistics as an em dash rather than a numeric zero.
 f_kairosNumber(float value) =>
     na(value) ? "—" : str.tostring(value, "#.##")
 f_kairosMoney(float value) =>
