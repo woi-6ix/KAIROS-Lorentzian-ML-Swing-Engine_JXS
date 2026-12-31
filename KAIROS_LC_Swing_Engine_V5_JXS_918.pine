@@ -1778,6 +1778,7 @@ if strategy.position_size != 0 and strategy.opentrades > 0
          str.tostring(strategy.closedtrades) + "|" +
          directionText
     )
+    // The entry-bar check prevents alerting an already open trade on a later bar.
     bool entryFilledThisBar = entryBar == bar_index
     bool entryNotYetAlerted = entryAlertKey != lastKairosEntryAlertKey
     if entryFilledThisBar and entryNotYetAlerted
