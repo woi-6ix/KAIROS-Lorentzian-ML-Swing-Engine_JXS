@@ -1437,6 +1437,7 @@ if (
      sessionCutoffBar and
      strategy.position_size != 0
 )
+    // Request immediate closure at the configured session cutoff rather than waiting for another bar.
     strategy.close_all(
          comment="KAIROS V5 SESSION CUTOFF",
          immediately=true,
