@@ -1617,6 +1617,7 @@ if barstate.islastconfirmedhistory or barstate.islast
         float profitFactor = grossLossAbs > 0 ? strategy.grossprofit / grossLossAbs : na
         // Average trade uses realized net profit divided by the number of closed trades.
         float averageTrade = closedTrades > 0 ? strategy.netprofit / closedTrades : na
+        // Net return uses initial strategy capital as the denominator, not current equity.
         float netReturn = strategy.initial_capital > 0 ? strategy.netprofit / strategy.initial_capital * 100.0 : na
         // Avoid an undefined profit factor when there is no gross loss to divide by.
         string profitFactorText = grossLossAbs > 0 ? f_kairosNumber(profitFactor) : strategy.grossprofit > 0 ? "No losses" : "—"
