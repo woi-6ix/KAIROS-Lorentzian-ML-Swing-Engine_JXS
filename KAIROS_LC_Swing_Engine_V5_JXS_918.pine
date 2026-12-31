@@ -293,6 +293,7 @@ bool longSlopePass = (
      not useSlopeFilter or
      kernelSlopeAtr >= minSlopeAtr
 )
+// The short slope gate mirrors the long threshold in the negative direction.
 bool shortSlopePass = (
      not useSlopeFilter or
      kernelSlopeAtr <= -minSlopeAtr
