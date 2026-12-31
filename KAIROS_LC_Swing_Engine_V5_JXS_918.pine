@@ -1713,6 +1713,7 @@ if barstate.islastconfirmedhistory or barstate.islast
                     v5CheckText := v5ShowLastFill ? "✅ FILLED" : "L " + (str.contains(v5LeftStatus, "✅") ? "✅ READY" : "❌ BLOCKED") + " | S " + (str.contains(v5RightStatus, "✅") ? "✅ READY" : "❌ BLOCKED")
                 bool v5AnyFail = str.contains(v5CheckText, "❌")
                 bool v5AnyPass = str.contains(v5CheckText, "✅")
+                // Mixed long and short checklist results use gold instead of a directional pass color.
                 color v5CheckColor = v5AnyFail and v5AnyPass ? cGold : v5AnyFail ? cRed : v5AnyPass ? cGreen : cGray
                 int v5TableRow = V5_CHECK_START + 2 + v5Index
                 f_kairosStatsRow(statsTable, v5TableRow, array.get(v5CheckLabels, v5Index), v5CheckText, v5CheckColor, v5CheckSize)
