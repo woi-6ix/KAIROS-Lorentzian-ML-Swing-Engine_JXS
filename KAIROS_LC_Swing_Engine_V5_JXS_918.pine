@@ -421,6 +421,7 @@ float vpRange = math.max(
      high - low,
      syminfo.mintick
 )
+// Body magnitude is independent of candle direction; direction is checked separately.
 float vpBody = math.abs(
      close - open
 )
