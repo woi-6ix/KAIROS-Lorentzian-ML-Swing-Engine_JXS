@@ -452,6 +452,7 @@ float vpVolumeRatio = (
      ? volume / vpVolumeAverage
      : 0.0
 )
+// Use the slower ATR for directional body size as well as total candle range.
 float vpBodyAtr = (
      vpSlowAtr > 0
      ? vpBody / vpSlowAtr
