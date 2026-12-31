@@ -473,6 +473,7 @@ bool vpRangePoint = (
 bool vpVolumePoint = (
      vpVolumeRatio >= vpMinVolumeRatio
 )
+// Each volatility condition contributes exactly one point; the total ranges from zero to three.
 int vpScore = (
      (vpAtrPoint ? 1 : 0) +
      (vpRangePoint ? 1 : 0) +
