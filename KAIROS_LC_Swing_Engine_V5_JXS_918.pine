@@ -1615,6 +1615,7 @@ if barstate.islastconfirmedhistory or barstate.islast
         float winRate = closedTrades > 0 ? winningTrades * 100.0 / closedTrades : na
         float grossLossAbs = math.abs(strategy.grossloss)
         float profitFactor = grossLossAbs > 0 ? strategy.grossprofit / grossLossAbs : na
+        // Average trade uses realized net profit divided by the number of closed trades.
         float averageTrade = closedTrades > 0 ? strategy.netprofit / closedTrades : na
         float netReturn = strategy.initial_capital > 0 ? strategy.netprofit / strategy.initial_capital * 100.0 : na
         // Avoid an undefined profit factor when there is no gross loss to divide by.
