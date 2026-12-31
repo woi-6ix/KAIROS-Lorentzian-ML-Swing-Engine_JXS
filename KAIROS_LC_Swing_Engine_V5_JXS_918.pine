@@ -288,6 +288,7 @@ float kernelSlopeAtr = (
      ? kernelSlopeRaw / slopeAtr
      : 0.0
 )
+// The long slope gate uses an inclusive positive threshold; disabling it bypasses the test.
 bool longSlopePass = (
      not useSlopeFilter or
      kernelSlopeAtr >= minSlopeAtr
