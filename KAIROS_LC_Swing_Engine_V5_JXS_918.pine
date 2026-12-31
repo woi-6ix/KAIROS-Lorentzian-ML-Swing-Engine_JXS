@@ -440,6 +440,7 @@ float vpAtrRatio = (
      ? vpFastAtr / vpSlowAtr
      : 0.0
 )
+// Compare candle range with the slower ATR baseline to distinguish unusually wide bars.
 float vpRangeAtr = (
      vpSlowAtr > 0
      ? vpRange / vpSlowAtr
