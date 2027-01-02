@@ -195,6 +195,7 @@ int gaussianLookback = math.max(
      1,
      kernelLookback - kernelLag
 )
+// The secondary Gaussian estimate uses the reduced lookback for comparison with the primary series.
 float yhat2 = kernels.gaussian(
      kernelSource,
      gaussianLookback,
