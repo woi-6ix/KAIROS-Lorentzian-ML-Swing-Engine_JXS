@@ -92,6 +92,7 @@ bool nov10Override = (
      month(time_close, tradeTimezone) == 11 and
      dayofmonth(time_close, tradeTimezone) == 10
 )
+// The historical override selects its own end time without changing the saved session inputs.
 int effectiveEndHour = nov10Override ? 15 : endHour
 int effectiveEndMinute = nov10Override ? 30 : endMinute
 // Compare session bounds as minutes since local midnight.
