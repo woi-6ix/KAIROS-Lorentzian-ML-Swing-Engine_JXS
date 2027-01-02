@@ -28,6 +28,7 @@ bool showKairosStory = input.bool(true, "Show naming explanation in table header
 // ============================================================================
 // COLORS
 // ============================================================================
+// Shared palette constants keep plot and table status colors consistent.
 color cGreen = color.new(#00E5C3, 0)
 color cRed = color.new(#FF4D6D, 0)
 color cGray = color.new(#B0BEC5, 0)
