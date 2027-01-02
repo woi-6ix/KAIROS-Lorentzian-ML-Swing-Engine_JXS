@@ -227,6 +227,7 @@ bool kernelBearish = (
      : kernelBearishRate
 )
 // A flip requires a transition from a previously false directional state.
+// The bar-index guard delays flip detection until at least the fourth chart bar.
 bool kernelBullishFlip = (
      bar_index > 2 and
      kernelBullish and
