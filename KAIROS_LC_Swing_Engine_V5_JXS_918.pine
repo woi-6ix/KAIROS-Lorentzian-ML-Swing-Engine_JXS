@@ -8,6 +8,7 @@
 // confirmation filters to align within the selected trading session.
 //@version=6
 //@strategy_alert_message {{strategy.order.alert_message}}
+// Order processing is configured at bar close, with additional execution callbacks after simulated fills.
 strategy(
      title="KAIROS LC Swing Engine V5 {JXS_918}",
      shorttitle="KAIROS V5",
