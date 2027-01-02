@@ -215,6 +215,7 @@ bool kernelBullishSmooth = (
 bool kernelBearishSmooth = (
      yhat2 <= yhat1
 )
+// The smoothing switch selects the direction test, not the primary estimate itself.
 bool kernelBullish = (
      useKernelSmoothing
      ? kernelBullishSmooth
