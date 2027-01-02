@@ -183,6 +183,7 @@ int kernelLag = input.int(
      maxval=20,
      group=GROUP_KERNEL
 )
+// The primary estimate uses the rational-quadratic kernel with user-selected weighting.
 float yhat1 = kernels.rationalQuadratic(
      kernelSource,
      kernelLookback,
