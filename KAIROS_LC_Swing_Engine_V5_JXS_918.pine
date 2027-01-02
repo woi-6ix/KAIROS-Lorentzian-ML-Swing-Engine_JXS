@@ -100,6 +100,7 @@ int startOfDay = startHour * 60 + startMinute
 int endOfDay = effectiveEndHour * 60 + effectiveEndMinute
 // Same-day session bounds must be ordered; overnight windows are not supported by this gate.
 bool sessionValid = startOfDay < endOfDay
+// Derive the close minute in the configured timezone, independent of the chart display timezone.
 int barCloseMinute =
      hour(time_close, tradeTimezone) * 60 +
      minute(time_close, tradeTimezone)
