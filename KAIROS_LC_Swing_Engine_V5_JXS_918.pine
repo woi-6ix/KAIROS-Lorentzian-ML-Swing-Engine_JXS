@@ -42,6 +42,7 @@ color cLabel = #B0BEC5
 // GENERAL / DIRECTION
 // ============================================================================
 string GROUP_GENERAL = "General"
+// Long and short entry permissions are independent toggles.
 bool enableLongs = input.bool(true, "Enable Longs", group=GROUP_GENERAL, inline="dir")
 bool enableShorts = input.bool(true, "Enable Shorts", group=GROUP_GENERAL, inline="dir")
 bool exitOnOppositeKernelFlip = input.bool(true, "Exit on Opposite Kernel Flip", group=GROUP_GENERAL)
